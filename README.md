@@ -1,1 +1,4 @@
-# Valuation-
+# VALUATION V1.0
+Original mobile-first product research and resale estimate workspace.
+
+Publish index.html and icon.png at the root of a GitHub Pages repository (main, / root). Open via HTTPS in Safari. Allow camera access for barcode scanning; use a sharp horizontal barcode (EAN-13, EAN-8 or UPC-A) or type the code if scanning fails. UPC-A may be represented as EAN-13 with a leading zero. Product research links lead to external marketplaces and search engines; this version does not automatically retrieve listings, product names or prices. Enter matching sold comparables manually; the estimate is the median of sold price plus buyer shipping, not a verified appraisal. All values are USD. Save locally and export JSON backups. No required paid API, backend or third-party JavaScript. Browser test used a synthetic barcode and simulated local storage; real iPhone camera behavior and deployed site still require verification.
