@@ -16,4 +16,4 @@ const q=clean(body?.query,180),barcode=clean(body?.barcode,14);if(!q||q.length<3
 const u=new URL("https://serpapi.com/search.json");u.search=new URLSearchParams({engine:"google_shopping",q,gl:"us",hl:"en",api_key:env.SERPAPI_KEY}).toString();
 try{const res=await fetcher(u,{signal:AbortSignal.timeout(25000)});if(res.status===429)return json({error:"Search quota or rate limit reached. No automatic retry."},429);if(!res.ok)return json({error:"Shopping provider returned HTTP "+res.status},502);const data=await res.json();if(data.error)return json({error:"Shopping provider could not complete this search"},502);return json({query:q,checkedAt:new Date().toISOString(),results:mapResults(data)})}catch{return json({error:"Shopping provider unavailable"},502)}
 }
-export default {fetch:handle};
+export default {fetch(request,env){return handle(request,env)}};
